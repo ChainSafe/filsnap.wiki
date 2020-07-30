@@ -229,7 +229,7 @@ const partialMessage: PartialMessage = {
   gaslimit: 1000
 }
 
-const signedMessage = await api.signMessage(partialMessage);
+const signedMessage: SignedMessage = await api.signMessage(partialMessage);
 const messageCid = await api.sendMessage(signedMessage);
 
 console.log(`Message sent with cid: ${messageCid["/"]}`);
