@@ -5,6 +5,7 @@ Welcome to Filecoin snap wiki!
 
 * [Architecture](#architecture)  
 * [Integration](#integration)
+* [API Documentation](https://github.com/NodeFactoryIo/filecoin-metamask-snap/wiki/API-Documentation)
 
 ## Architecture
 
