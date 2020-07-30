@@ -30,4 +30,4 @@ Filecoin Metamask snap is installed using [metamask-filecoin-adapter](https://ww
 
 1) **Install snap**
 
-2) **Invoke API**
+2) **Invoke Filecoin Snap API**
