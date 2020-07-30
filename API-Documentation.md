@@ -27,6 +27,13 @@
 
  It is also possible to choose a predefined configuration and only change some specific properties. In the example `SnapConfig` below we selected predefined configuration for _testnet_ network and only changed URL for RPC endpoint (`rpcUrl`), all other properties will be the same as in predefined configuration for _testnet_ network.
 
+  ```ts
+  {
+    network: "t",
+    rpcUrl: "test.rpc.url"
+  }
+  ```
+
 </details>
 
 ---
