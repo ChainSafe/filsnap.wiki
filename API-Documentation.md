@@ -101,6 +101,10 @@
 
 ---
 
+### Messages
+
+Sending a message is two-step process (sign message, send message). First, create `SignedMessage` using `signMessage` method then send signed message using `sendMessage` method.
+
 <!--- signMessage -->
 <details>
   <summary>
