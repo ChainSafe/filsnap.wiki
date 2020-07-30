@@ -209,9 +209,11 @@ Sending a message is two-step process (sign message, send message). First, creat
   ```ts
   getMessages(): Promise<MessageStatus[]>
   ```
+  
+  Returns all messages saved inside the snap state (all messages sent through Filecoin snap) as `MessageStatus` (see below). 
 
   ```ts
-  export interface MessageStatus {
+  interface MessageStatus {
     message: Message;
     serialized: string;
     block: {
@@ -221,7 +223,7 @@ Sending a message is two-step process (sign message, send message). First, creat
   ```
 
   ```ts
-  export interface Message {
+  interface Message {
     to: string;
     from: string;
     nonce: number;
