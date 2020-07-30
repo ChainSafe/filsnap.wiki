@@ -116,6 +116,15 @@ Sending a message is two-step process (sign message, send message). First, creat
   signMessage(message: PartialMessage): Promise<SignedMessage>
   ```
 
+  ```ts
+  export interface PartialMessage {
+    to: string;
+    value: string;
+    gaslimit?: number;
+    gasprice?: string;
+  }
+  ```
+
 </details>
 
 ---
@@ -146,6 +155,16 @@ Sending a message is two-step process (sign message, send message). First, creat
   sendMessage(signedMessage: SignedMessage): Promise<BlockInfo>
   ```
 
+  ```ts
+  export interface SignedMessage {
+    message: Message;
+    signature: {
+      data: string;
+      type: number;
+    };
+  }
+  ```
+
 </details>
 
 ---
@@ -159,6 +178,29 @@ Sending a message is two-step process (sign message, send message). First, creat
 
   ```ts
   getMessages(): Promise<MessageStatus[]>
+  ```
+
+  ```ts
+  export interface MessageStatus {
+    message: Message;
+    serialized: string;
+    block: {
+      cid: string;
+    };
+  }
+  ```
+
+  ```ts
+  export interface Message {
+    to: string;
+    from: string;
+    nonce: number;
+    value: string;
+    gasprice: string;
+    gaslimit: number;
+    method: number;
+    params?: [];
+  }
   ```
 
 </details>
