@@ -213,3 +213,24 @@ Sending a message is two-step process (sign message, send message). First, creat
 </details>
 
 ---
+
+## Filecoin snap API usage examples
+
+#### Send message
+
+```ts
+// snap is already installed
+const api = await metamaskFilecoinSnap.getFilecoinSnapApi();
+
+const partialMessage: PartialMessage = {
+  to: "t1wnanhvadbski2fru4l4kry3x2hqq4jobzzic6dq",
+  value: "100", // FIL
+  gasprice: "1",
+  gaslimit: 1000
+}
+
+const signedMessage = await api.signMessage(partialMessage);
+const messageCid = await api.sendMessage(signedMessage);
+
+console.log(`Message sent with cid: ${messageCid["/"]}`);
+```
