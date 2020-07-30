@@ -11,7 +11,21 @@
   configure(configuration: Partial<SnapConfig>): Promise<void>;
   ```
 
-  Configures snap for the specific network. It is possible to send custom configuration or select one from a set of predefined configurations by defining specific `networkName`.
+  Configures snap for the specific network. It is possible to send custom configuration or select one from a set of predefined configurations by defining specific `network`.
+
+  There are two predefined configurations for _testnet_ `"t"` and for _mainet_ `"f"`. If selecting a predefined configuration only `network` property is required.
+
+  ```ts
+  export interface SnapConfig {
+    derivationPath: string;
+    token: string;
+    network: FilecoinNetwork;
+    rpcUrl: string;
+    unit: UnitConfiguration;
+  }
+  ```
+
+ It is also possible to choose a predefined configuration and only change some specific properties. In the example `SnapConfig` below we selected predefined configuration for _testnet_ network and only changed URL for RPC endpoint (`rpcUrl`), all other properties will be the same as in predefined configuration for _testnet_ network.
 
 </details>
 
