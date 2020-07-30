@@ -42,6 +42,8 @@
   getPublicKey(): Promise<string>
   ```
 
+  Returns the public key for the generated account.
+
 </details>
 
 ---
@@ -56,6 +58,8 @@
   ```ts
   getAddress(): Promise<string>
   ```
+
+  Returns address for the generated account.
 
 </details>
 
@@ -72,6 +76,8 @@
   getBalance(): Promise<string>
   ```
 
+  Return balance for the generated account.
+
 </details>
 
 ---
@@ -86,6 +92,10 @@
   ```ts
   exportPrivateKey(): Promise<string>
   ```
+
+  Return private key for the generated account.
+
+  _This method will invoke Metamask prompt to confirm action_
 
 </details>
 
