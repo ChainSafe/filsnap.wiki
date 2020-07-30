@@ -29,6 +29,15 @@ Filecoin Metamask snap is installed using [metamask-filecoin-adapter](https://ww
 
 ### Integration steps
 
-1) **Install snap**
+1) **Install snap** by calling `enableFilecoinSnap()` from `@nodefactory/metamask-filecoin-adapter` package. 
+
+This will prompt user to:
+ - accept the snap installation
+ - accept all snap permissions
+
+This function accepts the configuration object for defining network properties, same as `configure` method from [Filecoin Snap API](https://github.com/NodeFactoryIo/filecoin-metamask-snap/wiki/API-Documentation).
+After successful installation, it will return `MetamaskFilecoinSnap` object ([see Architecture overview for details](#architecture)).
 
 2) **Invoke Filecoin Snap API**
+
+`MetamaskFilecoinSnap` object has an exposed method for obtaining API `getFilecoinSnapApi(): Promise<FilecoinSnapApi>`. For more details about exposed API see [API documentation](https://github.com/NodeFactoryIo/filecoin-metamask-snap/wiki/API-Documentation).
