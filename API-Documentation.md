@@ -124,11 +124,34 @@ Sending a message is two-step process (sign message, send message). First, creat
   ```
 
   ```ts
-  export interface PartialMessage {
+  interface PartialMessage {
     to: string;
     value: string;
     gaslimit?: number;
     gasprice?: string;
+  }
+  ```
+
+  Returns `SignedMessage` with all message details and generated signature, see below.
+  
+  ```ts
+  interface SignedMessage {
+    message: Message;
+    signature: {
+      data: string;
+      type: number;
+    };
+  }
+
+  interface Message {
+    to: string;
+    from: string;
+    nonce: number;
+    value: string;
+    gasprice: string;
+    gaslimit: number;
+    method: number;
+    params?: [];
   }
   ```
 
