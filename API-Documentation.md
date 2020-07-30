@@ -1,17 +1,137 @@
 ## Filecoin Snap API
 
-<!--- setConfiguration -->
+<!--- configure -->
 <details>
   <summary>
-    <b>setConfiguration</b>
+    <b>configure</b>
   </summary>
   <p></p>
 
   ```ts
-  setConfiguration(configuration: SnapConfig):Promise<void>
+  configure(configuration: Partial<SnapConfig>): Promise<void>;
   ```
 
   Configures snap for the specific network. It is possible to send custom configuration or select one from a set of predefined configurations by defining specific `networkName`.
+
+</details>
+
+---
+
+<!--- getPublicKey -->
+<details>
+  <summary>
+    <b>getPublicKey</b>
+  </summary>
+  <p></p>
+
+  ```ts
+  getPublicKey(): Promise<string>
+  ```
+
+</details>
+
+---
+
+<!--- getAddress -->
+<details>
+  <summary>
+    <b>getAddress</b>
+  </summary>
+  <p></p>
+
+  ```ts
+  getAddress(): Promise<string>
+  ```
+
+</details>
+
+---
+
+<!--- getBalance -->
+<details>
+  <summary>
+    <b>getBalance</b>
+  </summary>
+  <p></p>
+
+  ```ts
+  getBalance(): Promise<string>
+  ```
+
+</details>
+
+---
+
+<!--- exportPrivateKey -->
+<details>
+  <summary>
+    <b>exportPrivateKey</b>
+  </summary>
+  <p></p>
+
+  ```ts
+  exportPrivateKey(): Promise<string>
+  ```
+
+</details>
+
+---
+
+<!--- signMessage -->
+<details>
+  <summary>
+    <b>signMessage</b>
+  </summary>
+  <p></p>
+
+  ```ts
+  signMessage(message: PartialMessage): Promise<SignedMessage>
+  ```
+
+</details>
+
+---
+
+<!--- signMessageRaw -->
+<details>
+  <summary>
+    <b>signMessageRaw</b>
+  </summary>
+  <p></p>
+
+  ```ts
+  signMessageRaw(message: string): Promise<string>
+  ```
+
+</details>
+
+---
+
+<!--- sendMessage -->
+<details>
+  <summary>
+    <b>sendMessage</b>
+  </summary>
+  <p></p>
+
+  ```ts
+  sendMessage(signedMessage: SignedMessage): Promise<BlockInfo>
+  ```
+
+</details>
+
+---
+
+<!--- getMessages -->
+<details>
+  <summary>
+    <b>getMessages</b>
+  </summary>
+  <p></p>
+
+  ```ts
+  getMessages(): Promise<MessageStatus[]>
+  ```
 
 </details>
 
