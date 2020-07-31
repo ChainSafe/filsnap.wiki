@@ -4,8 +4,6 @@ Filecoin [snap (plugin)](https://github.com/MetaMask/metamask-snaps-beta/wiki) e
 
 > Wiki covers snap architecture and integration steps, as well as detailed API documentation.
 
-Polkadot 
-
 ##### Contents  
 
 * [Architecture](#architecture)  
