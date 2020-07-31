@@ -32,7 +32,7 @@ Filecoin Metamask snap is installed using [metamask-filecoin-adapter](https://ww
 
 ### Integration steps
 
-1) **Install snap** by calling `enableFilecoinSnap(config: Partial<SnapConfig>)` from `@nodefactory/metamask-filecoin-adapter` package. 
+1) **Install snap** by calling `enableFilecoinSnap` from `@nodefactory/metamask-filecoin-adapter` package. 
 
 This will prompt the user to:
  - accept the snap installation
