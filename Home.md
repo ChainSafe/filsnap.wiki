@@ -43,4 +43,4 @@ After successful installation, it will return `MetamaskFilecoinSnap` object ([se
 
 2) **Invoke Filecoin Snap API**
 
-`MetamaskFilecoinSnap` object has an exposed method for obtaining API `getFilecoinSnapApi(): Promise<FilecoinSnapApi>`. For more details about exposed API see [API documentation](https://github.com/NodeFactoryIo/filecoin-metamask-snap/wiki/API-Documentation).
+`MetamaskFilecoinSnap` object has an exposed method for obtaining API `getFilecoinSnapApi`. For more details about exposed API see [API documentation](https://github.com/NodeFactoryIo/filecoin-metamask-snap/wiki/API-Documentation).
