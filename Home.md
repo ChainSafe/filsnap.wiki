@@ -1,5 +1,10 @@
 Welcome to Filecoin snap wiki!
 
+Filecoin [snap (plugin)](https://github.com/MetaMask/metamask-snaps-beta/wiki) enables [Filecoin network](https://filecoin.io/) inside Metamask and by doing this provides DAPPs easy integration.
+
+> Wiki covers snap architecture and integration steps, as well as detailed API documentation.
+
+Polkadot 
 
 ##### Contents  
 
