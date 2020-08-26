@@ -210,17 +210,15 @@ Sending a message is two-step process (sign message, send message). First, creat
   getMessages(): Promise<MessageStatus[]>
   ```
   
-  Returns all messages saved inside the snap state (all messages sent through Filecoin snap) as `MessageStatus` (see below). 
+  Returns all messages saved inside the snap state (_all messages sent through Filecoin snap_) as `MessageStatus`. 
 
   ```ts
   interface MessageStatus {
     message: Message;
-    serialized: string;
-    block: {
-      cid: string;
-    };
+    cid: string;
   }
   ```
+  It holds information about message parameters as `Message` and a unique code identifier for the message or **CID**.
 
   ```ts
   interface Message {
