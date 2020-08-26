@@ -182,7 +182,7 @@ Sending a message is two-step process (sign message, send message). First, creat
   <p></p>
 
   ```ts
-  sendMessage(signedMessage: SignedMessage): Promise<BlockInfo>
+  sendMessage(signedMessage: SignedMessage): Promise<MessageStatus>
   ```
 
   ```ts
