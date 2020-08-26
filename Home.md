@@ -12,7 +12,7 @@ Filecoin [snap (plugin)](https://github.com/MetaMask/metamask-snaps-beta/wiki) e
 
 ## Architecture
 
-Filecoin Metamask snap is installed using [metamask-filecoin-adapter](https://www.npmjs.com/). Usage flow is represented in the diagram below and described in more details inside [integration steps](#integration).
+Filecoin Metamask snap is installed using [metamask-filecoin-adapter](https://www.npmjs.com/package/@nodefactory/filsnap-adapter). Usage flow is represented in the diagram below and described in more details inside [integration steps](#integration).
 
 [[/images/metamask-filecoin-snap.png|Arhitecture overview]]
 
@@ -20,11 +20,11 @@ Filecoin Metamask snap is installed using [metamask-filecoin-adapter](https://ww
 
 ### Prerequisites
 
-- Add [metamask-filecoin-adapter](https://www.npmjs.com/) package to your project.
+- Add [metamask-filecoin-adapter](https://www.npmjs.com/package/@nodefactory/filsnap-adapter) package to your project.
 
 `npm i @nodefactory/metamask-filecoin-adapter`
 
-- [_Optional_] Add [types for the adapter](https://www.npmjs.com/) to your project in case you will interact with snap specific API.
+- [_Optional_] Add [types for the adapter](https://www.npmjs.com/package/@nodefactory/filsnap-types) to your project in case you will interact with snap specific API.
 
 `npm i @nodefactory/metamask-filecoin-types`
 
