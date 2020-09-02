@@ -110,7 +110,42 @@
 
 ### Messages
 
-Sending a message is two-step process (sign message, send message). First, create `SignedMessage` using `signMessage` method then send signed message using `sendMessage` method.
+Sending a message is two-step process (sign message, send message). First, create `SignedMessage` using `signMessage` method then send a signed message using `sendMessage` method. Additionaly it is possible to estimate gas parameters with `estimateMessageGas` method.
+
+<!--- estimateMessageGas -->
+<details>
+  <summary>
+    <b>estimateMessageGas</b>
+  </summary>
+  <p></p>
+
+  ```ts
+  estimateMessageGas(message: MessageRequest): Promise<MessageGasEstimate>
+  ```
+
+  ```ts
+  interface MessageRequest {
+    to: string;
+    value: string;
+    gaslimit?: number;   // leave empty
+    gasfeecap?: string;  // leave empty
+    gaspremium?: string; // leave empty
+  }
+  ```
+
+  Returns `MessageGasEstimate` with estimated values for gas parameters for the provided message, see below.
+  
+  ```ts
+  interface MessageGasEstimate {
+    gaslimit: number;
+    gasfeecap: string;
+    gaspremium: string;
+  }
+  ```
+
+</details>
+
+---
 
 <!--- signMessage -->
 <details>
@@ -120,15 +155,18 @@ Sending a message is two-step process (sign message, send message). First, creat
   <p></p>
 
   ```ts
-  signMessage(message: PartialMessage): Promise<SignedMessage>
+  signMessage(message: MessageRequest): Promise<SignedMessage>
   ```
 
+  If gas parameters are left out then they will be filled with estimates (see `estimateMessageGas` function).
+
   ```ts
-  interface PartialMessage {
+  interface MessageRequest {
     to: string;
     value: string;
     gaslimit?: number;
-    gasprice?: string;
+    gasfeecap?: string;
+    gaspremium?: string;
   }
   ```
 
