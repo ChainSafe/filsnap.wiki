@@ -110,17 +110,17 @@
 
 ### Messages
 
-Sending a message is two-step process (sign message, send message). First, create `SignedMessage` using `signMessage` method then send a signed message using `sendMessage` method. Additionaly it is possible to estimate gas parameters with `estimateMessageGas` method.
+Sending a message is two-step process (sign message, send message). First, create `SignedMessage` using `signMessage` method then send a signed message using `sendMessage` method. Additionaly it is possible to estimate gas parameters with `calculateGasForMessage` method.
 
 <!--- estimateMessageGas -->
 <details>
   <summary>
-    <b>estimateMessageGas</b>
+    <b>calculateGasForMessage</b>
   </summary>
   <p></p>
 
   ```ts
-  estimateMessageGas(message: MessageRequest): Promise<MessageGasEstimate>
+  calculateGasForMessage(message: MessageRequest): Promise<MessageGasEstimate>
   ```
 
   ```ts
@@ -283,11 +283,20 @@ Sending a message is two-step process (sign message, send message). First, creat
 // snap is already installed
 const api = await metamaskFilecoinSnap.getFilecoinSnapApi();
 
+const toAddress = "t1wnanhvadbski2fru4l4kry3x2hqq4jobzzic6dq"
+const amountAttoFIL = "100000"
+
+const gasEstimate = await api.calculateGasForMessage({
+  to: toAddress,
+  value: amountAttoFIL,
+});
+
 const partialMessage: PartialMessage = {
-  to: "t1wnanhvadbski2fru4l4kry3x2hqq4jobzzic6dq",
-  value: "100", // FIL
-  gasprice: "1",
-  gaslimit: 1000
+  to: toAddress,
+  value: amountAttoFIL,
+  gaslimit: gasEstimate.gaslimit,
+  gasfeecap: gasEstimate.gasfeecap,
+  gaspremium: gasEstimate.gaspremium,
 }
 
 const signedMessage: SignedMessage = await api.signMessage(partialMessage);
