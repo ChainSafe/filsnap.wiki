@@ -18,10 +18,12 @@
   ```ts
   export interface SnapConfig {
     derivationPath: string;
-    token: string;
     network: FilecoinNetwork;
-    rpcUrl: string;
-    unit: UnitConfiguration;
+    rpc: {
+      token: string;
+      url: string
+    };
+    unit?: UnitConfiguration;
   }
   ```
 
@@ -30,7 +32,10 @@
   ```ts
   {
     network: "t",
-    rpcUrl: "test.rpc.url"
+    rpc: {
+      token: "",
+      url: "test.rpc.url"
+    },
   }
   ```
 
@@ -110,7 +115,7 @@
 
 ### Messages
 
-Sending a message is two-step process (sign message, send message). First, create `SignedMessage` using `signMessage` method then send a signed message using `sendMessage` method. Additionaly it is possible to estimate gas parameters with `calculateGasForMessage` method.
+Sending a message is a two-step process (sign message, send message). First, create `SignedMessage` using `signMessage` method then send a signed message using `sendMessage` method. Additionally it is possible to estimate gas parameters with `calculateGasForMessage` method.
 
 <!--- estimateMessageGas -->
 <details>
@@ -120,8 +125,10 @@ Sending a message is two-step process (sign message, send message). First, creat
   <p></p>
 
   ```ts
-  calculateGasForMessage(message: MessageRequest): Promise<MessageGasEstimate>
+  calculateGasForMessage(message: MessageRequest, maxFee?: string): Promise<MessageGasEstimate>
   ```
+
+  The function accepts message request object and additional optional parameter for maximum allowed fee (if omitted this will be set to 0.1 FIL)
 
   ```ts
   interface MessageRequest {
@@ -130,6 +137,7 @@ Sending a message is two-step process (sign message, send message). First, creat
     gaslimit?: number;   // leave empty
     gasfeecap?: string;  // leave empty
     gaspremium?: string; // leave empty
+    nonce?: number;      // leave empty
   }
   ```
 
@@ -140,6 +148,7 @@ Sending a message is two-step process (sign message, send message). First, creat
     gaslimit: number;
     gasfeecap: string;
     gaspremium: string;
+    maxfee: string
   }
   ```
 
@@ -155,7 +164,7 @@ Sending a message is two-step process (sign message, send message). First, creat
   <p></p>
 
   ```ts
-  signMessage(message: MessageRequest): Promise<SignedMessage>
+  signMessage(message: MessageRequest): Promise<SignMessageResponse>
   ```
 
   If gas parameters are left out then they will be filled with estimates (see `estimateMessageGas` function).
@@ -167,18 +176,25 @@ Sending a message is two-step process (sign message, send message). First, creat
     gaslimit?: number;
     gasfeecap?: string;
     gaspremium?: string;
+    nonce?: number;
   }
   ```
 
-  Returns `SignedMessage` with all message details and generated signature, see below.
+  Returns `SignMessageResponse` with information on sign request status.
+  ```ts
+  interface SignMessageResponse {
+    signedMessage: SignedMessage // signed message if sucesfull, null otherwise
+    confirmed: boolean // information if user accepted to sign message
+    error: Error // null if everything was sucessfull
+  }
+  ```
+
+ If signing was successful you can find all message details and generated signature inside `signedMessage` prop, see below.
   
   ```ts
   interface SignedMessage {
     message: Message;
-    signature: {
-      data: string;
-      type: number;
-    };
+    signature: MessageSignature;
   }
 
   interface Message {
@@ -186,10 +202,16 @@ Sending a message is two-step process (sign message, send message). First, creat
     from: string;
     nonce: number;
     value: string;
-    gasprice: string;
+    gasfeecap: string;
+    gaspremium: string;
     gaslimit: number;
     method: number;
-    params?: [];
+    params?: string;
+  }
+
+  interface MessageSignature {
+    data: string;
+    type: number;
   }
   ```
 
@@ -205,7 +227,15 @@ Sending a message is two-step process (sign message, send message). First, creat
   <p></p>
 
   ```ts
-  signMessageRaw(message: string): Promise<string>
+  signMessageRaw(message: string): Promise<SignRawMessageResponse>
+  ```
+
+  ```ts
+  interface SignRawMessageResponse {
+    signature: string
+    confirmed: boolean
+    error: Error
+  }
   ```
 
 </details>
@@ -264,10 +294,11 @@ Sending a message is two-step process (sign message, send message). First, creat
     from: string;
     nonce: number;
     value: string;
-    gasprice: string;
+    gasfeecap: string;
+    gaspremium: string;
     gaslimit: number;
     method: number;
-    params?: [];
+    params?: string;
   }
   ```
 
