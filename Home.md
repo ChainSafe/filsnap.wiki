@@ -1,6 +1,6 @@
 Welcome to Filecoin snap wiki!
 
-Filecoin [snap (plugin)](https://github.com/MetaMask/metamask-snaps-beta/wiki) enables [Filecoin network](https://filecoin.io/) inside Metamask and by doing this provides DAPPs easy integration.
+Filecoin snap (plugin) enables [Filecoin network](https://filecoin.io/) inside Metamask and by doing this provides DAPPs easy integration.
 
 > Wiki covers snap architecture and integration steps, as well as detailed API documentation.
 
@@ -8,11 +8,11 @@ Filecoin [snap (plugin)](https://github.com/MetaMask/metamask-snaps-beta/wiki) e
 
 * [Architecture](#architecture)  
 * [Integration](#integration)
-* [API Documentation](https://github.com/NodeFactoryIo/filecoin-metamask-snap/wiki/API-Documentation)
+* [API Documentation](https://github.com/ChainSafe/filsnap/wiki/API-Documentation)
 
 ## Architecture
 
-Filecoin Metamask snap is installed using [metamask-filecoin-adapter](https://www.npmjs.com/package/@nodefactory/filsnap-adapter). Usage flow is represented in the diagram below and described in more details inside [integration steps](#integration).
+Filecoin Metamask snap is installed using [filsnap-adapter](https://www.npmjs.com/package/@chainsafe/filsnap-adapter). Usage flow is represented in the diagram below and described in more detail inside [integration steps](#integration).
 
 [[/images/metamask-filecoin-snap.png|Arhitecture overview]]
 
@@ -20,7 +20,7 @@ Filecoin Metamask snap is installed using [metamask-filecoin-adapter](https://ww
 
 ### Prerequisites
 
-- Add [metamask-filecoin-adapter](https://www.npmjs.com/package/@chainsafe/filsnap-adapter) package to your project.
+- Add [filsnap-adapter](https://www.npmjs.com/package/@chainsafe/filsnap-adapter) package to your project.
 
 `npm i @chainsafe/filsnap-adapter`
 
@@ -32,7 +32,7 @@ Filecoin Metamask snap is installed using [metamask-filecoin-adapter](https://ww
 
 ### Integration steps
 
-1) **Install snap** by calling `enableFilecoinSnap` from `@nodefactory/metamask-filecoin-adapter` package. 
+1) **Install snap** by calling `enableFilecoinSnap` from `@chainsafe/filsnap-adapter` package. 
 
 This will prompt the user to:
  - accept the snap installation
@@ -43,4 +43,4 @@ After successful installation, it will return `MetamaskFilecoinSnap` object ([se
 
 2) **Invoke Filecoin Snap API**
 
-`MetamaskFilecoinSnap` object has an exposed method for obtaining API `getFilecoinSnapApi`. For more details about exposed API see [API documentation](https://github.com/NodeFactoryIo/filecoin-metamask-snap/wiki/API-Documentation).
+`MetamaskFilecoinSnap` object has an exposed method for obtaining API `getFilecoinSnapApi`. For more details about exposed API see [API documentation](https://github.com/ChainSafe/filsnap/wiki/API-Documentation).
