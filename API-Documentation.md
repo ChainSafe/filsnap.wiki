@@ -330,8 +330,8 @@ const partialMessage: PartialMessage = {
   gaspremium: gasEstimate.gaspremium,
 }
 
-const signedMessage: SignedMessage = await api.signMessage(partialMessage);
-const messageCid = await api.sendMessage(signedMessage);
+const response: SignMessageResponse = await api.signMessage(partialMessage);
+const messageCid = await api.sendMessage(response.signedMessage);
 
 console.log(`Message sent with cid: ${messageCid["/"]}`);
 ```
