@@ -1,1 +1,1 @@
-[https://chainsafe.io/](/images/chain_safe_logo.png|ChainSafe)
+[[/images/chain_safe_logo.png|ChainSafe]]
