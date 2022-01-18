@@ -20,13 +20,13 @@ Filecoin Metamask snap is installed using [metamask-filecoin-adapter](https://ww
 
 ### Prerequisites
 
-- Add [metamask-filecoin-adapter](https://www.npmjs.com/package/@nodefactory/filsnap-adapter) package to your project.
+- Add [metamask-filecoin-adapter](https://www.npmjs.com/package/@chainsafe/filsnap-adapter) package to your project.
 
-`npm i @nodefactory/metamask-filecoin-adapter`
+`npm i @chainsafe/filsnap-adapter`
 
-- [_Optional_] Add [types for the adapter](https://www.npmjs.com/package/@nodefactory/filsnap-types) to your project in case you will interact with snap specific API.
+- [_Optional_] Add [types for the adapter](https://www.npmjs.com/package/@chainsafe/filsnap-types) to your project in case you will interact with snap specific API.
 
-`npm i @nodefactory/metamask-filecoin-types`
+`npm i @chainsafe/filsnap-types`
 
 ---
 
