@@ -1,3 +1,1 @@
-
-
-<img src="https://i.ibb.co/8bdZcjH/chain-safe-logo.png" width="400" height="400">
+[/images/chain_safe_logo.png]()
