@@ -1,1 +1,1 @@
-[[[/images/nf.jpeg|Node Factory]]](https://nodefactory.io/)
+[[[/images/chain_safe_logo.png|Node Factory]]](https://nodefactory.io/)
